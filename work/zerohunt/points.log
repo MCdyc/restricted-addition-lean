@@ -1,0 +1,17 @@
+n h E U 10 5 30 30
+integer rows [5, 3, 4, 5, 5, 5, 5, 5, 4, 5] max width 5
+R {0, 1, 5, 8} H=0, forwardOnly SCC, direct [(0, 5), (1, 0), (1, 8), (8, 0), (8, 5)]
+hidden {0: {9, 3}, 1: {3}, 5: {7}, 8: {9, 3}}
+zones {0: set(), 1: {9}, 5: {2}, 8: set()}
+mandatory directions under Gate.Points [(0, 5), (1, 0), (1, 8), (5, 1), (8, 0), (8, 5)]
+mandatory directions by direct pairs and latest contacts [(0, 5), (1, 0), (1, 8), (5, 1), (8, 0), (8, 5)]
+edges 7>2 4>7 6>7 4>6 8>6 5>6 3>4 3>9 3>7 1>4 5>3 1>3 0>6 8>4 0>4 9>1 0>9 5>9 8>3 0>3 0>5 2>5 0>2 8>2 8>5 8>9 8>0 1>0 8>7 1>8
+n h E U 10 5 30 30
+integer rows [5, 3, 5, 5, 5, 5, 5, 5, 4, 5] max width 5
+R {0, 1, 5, 8} H=0, forwardOnly SCC, direct [(1, 0), (1, 8), (8, 0), (8, 5)]
+hidden {0: {9, 3}, 1: {3}, 5: {4, 7}, 8: {9, 3}}
+zones {0: set(), 1: {9}, 5: {2}, 8: set()}
+mandatory directions under Gate.Points [(0, 5), (1, 0), (1, 8), (5, 1), (8, 0), (8, 5)]
+mandatory directions by direct pairs and latest contacts [(0, 5), (1, 0), (1, 8), (5, 1), (8, 0), (8, 5)]
+edges 4>2 7>2 4>7 6>7 4>6 8>6 5>6 3>4 3>9 3>7 1>4 5>3 1>3 0>6 8>4 0>4 9>1 0>9 5>9 8>3 0>3 2>5 0>2 8>2 8>5 8>9 8>0 1>0 8>7 1>8
+number of successful one-edge replacements (including choice of position) [((4, 5), 38)]

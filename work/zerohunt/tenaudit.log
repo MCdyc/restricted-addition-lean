@@ -1,0 +1,12 @@
+arithmetic: 64 assignments, unary and inequality checks passed
+Structural SAT model accepts the four-edge integer equality witness with exact labels.
+extend.log h 5 branch 0 UNSAT logged, rebuilt variables/clauses 9026 56220
+extend.log h 4 branch 0 UNSAT logged, rebuilt variables/clauses 9772 58460
+ten1.log h 4 branch 0 UNSAT logged, rebuilt variables/clauses 11189 62784
+ten1.log h 5 branch 0 UNSAT logged, rebuilt variables/clauses 10642 61128
+ten1.log h 5 branch 1 UNSAT logged, rebuilt variables/clauses 10642 61128
+ten3.log h 4 branch 3 UNSAT logged, rebuilt variables/clauses 12473 66707
+ten3.log h 4 branch 2 UNSAT logged, rebuilt variables/clauses 12473 66707
+ten3.log h 4 branch 0 UNSAT logged, rebuilt variables/clauses 12473 66703
+ten4.log h 4 branch 1 UNSAT logged, rebuilt variables/clauses 12473 66707
+All nine required leaves are present. No independent UNSAT certificate check.

@@ -1,0 +1,445 @@
+Independent certificate checks
+spire.py
+Verified ('abP0', 0) 32768 pointwise tests
+Verified ('abP0', 1) 32768 pointwise tests
+Verified ('abP1', 0) 32768 pointwise tests
+Verified ('abQ', 0) 32768 pointwise tests
+Verified ('abP1', 1) 32768 pointwise tests
+Verified ('abQ', 1) 32768 pointwise tests
+Verified ('ba0', 0) 32768 pointwise tests
+Verified ('ba0', 1) 32768 pointwise tests
+Verified ('ba1', 0) 32768 pointwise tests
+Verified ('ba1', 1) 32768 pointwise tests
+Verified ('ac', 0) 65536 pointwise tests
+Verified ('ca', 0) 65536 pointwise tests
+Verified ('ac', 1) 65536 pointwise tests
+Verified ('ca', 1) 65536 pointwise tests
+overhang.py
+Verified ('ac', 0) 32768 pointwise tests
+Verified ('ac', 1) 32768 pointwise tests
+Verified ('ad', 0) 32768 pointwise tests
+Verified ('ad', 1) 32768 pointwise tests
+Verified ('back', 0) 65536 pointwise tests
+Verified ('back', 1) 65536 pointwise tests
+drop.py
+Verified (0, 0, 1) 16384 pointwise tests
+Verified (0, 0, 0) 16384 pointwise tests
+Verified (0, 1, 1) 16384 pointwise tests
+Verified (0, 1, 0) 16384 pointwise tests
+Verified (1, 0, 1) 16384 pointwise tests
+Verified (1, 0, 0) 16384 pointwise tests
+Verified (1, 1, 1) 16384 pointwise tests
+Verified (1, 1, 0) 16384 pointwise tests
+fall.py
+Verified ('BCD', 0) 16384 pointwise tests
+Verified ('BCD', 1) 16384 pointwise tests
+Verified ('BDC', 0) 16384 pointwise tests
+Verified ('BDC', 1) 16384 pointwise tests
+Verified ('CBD', 0) 16384 pointwise tests
+Verified ('CBD', 1) 16384 pointwise tests
+Verified ('CDB', 0) 16384 pointwise tests
+Verified ('CDB', 1) 16384 pointwise tests
+Verified ('DBC', 0) 16384 pointwise tests
+Verified ('DBC', 1) 16384 pointwise tests
+Verified ('DCB', 0) 16384 pointwise tests
+Verified ('DCB', 1) 16384 pointwise tests
+extreme_check.py
+source 18 cases, 18432 masks, 294912 pointwise checks passed.
+sink 54 cases, 55296 masks, 884736 pointwise checks passed.
+reverse_certificate.py
+Verified 16 tables, 262144 tests
+cross.py
+families ['pqr', 'us', 'tvw', 'xy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 3, 1, 2]
+case (0, 0) source [1, 1, 1, 2, 2, 4, 4, 4, 8, 8]
+miss [1, 9, 15, 2, 14, 4, 12, 13, 8, 10] need [11, 3, 1, 6, 2, 12, 4, 4, 8, 8]
+A r|qs|quv|quw|psx|putx|qutx|puvx|puwx|psy|puty|quty|puvy|puwy
+B p|q|u|s|t|v|x
+C qu|us|qt|put|st|pv|qv|uv|sv|w|pux|ptx|utx|puy|pty|uty
+D pq|pu|ps|pt|ut|tv|qtw|stw|px|qx|ux|sx|tx|vx|y
+case (0, 1) source [1, 1, 1, 2, 2, 4, 4, 4, 8, 8]
+miss [1, 9, 15, 2, 14, 4, 5, 13, 8, 10] need [11, 3, 1, 6, 2, 12, 12, 4, 8, 8]
+A r|qs|quw|psx|putx|qutx|puvx|quvx|puwx|psy|puty|quty|puvy|quvy|puwy
+B p|q|u|s|t|x
+C qu|us|qt|put|st|pqv|puv|psv|w|pux|ptx|utx|pvx|qvx|uvx|svx|puy|pty|uty|vy
+D pq|pu|ps|pt|ut|v|qtw|stw|px|qx|ux|sx|tx|y
+case (1, 0) source [1, 1, 1, 2, 2, 4, 4, 4, 8, 8]
+miss [1, 7, 15, 2, 14, 4, 12, 13, 8, 10] need [11, 9, 1, 6, 2, 12, 4, 4, 8, 8]
+A r|qux|psx|qsx|putx|puvx|puwx|qy|psy|puty|puvy|puwy
+B p|u|s|t|v|x
+C pqu|us|pqt|put|qut|st|pv|uv|sv|w|pux|ptx|qtx|utx|qvx|puy|pty|uty|txy|vxy
+D q|pu|ps|pt|ut|stw|px|ux|sx|tx|vx|y
+case (1, 1) source [1, 1, 1, 2, 2, 4, 4, 4, 8, 8]
+miss [1, 7, 15, 2, 14, 4, 5, 13, 8, 10] need [11, 9, 1, 6, 2, 12, 12, 4, 8, 8]
+A r|qux|psx|qsx|putx|puvx|puwx|qy|psy|puty|puvy|puwy
+B p|u|s|t|x
+C pqu|us|pqt|put|qut|st|qv|puv|psv|w|pux|ptx|qtx|utx|pvx|uvx|svx|puy|pty|uty|vy|txy
+D q|pu|ps|pt|ut|v|stw|px|ux|sx|tx|y
+Verified 65536 pointwise tests and 4096 masks.
+diamond.py
+families ['pqr', 'ust', 'vw', 'xy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 1, 3, 2]
+case (0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 13, 15, 2, 10, 14, 4, 12, 8, 9] need [7, 3, 1, 10, 2, 2, 12, 4, 8, 8]
+A r|qt|qsv|quw|psw|qsw|ptw|puvx|quvx|psvx|ptvx|puwx|puvy|quvy|psvy|ptvy|puwy
+B q|ps|t|puv|sv|pw|uw|sw|pux|pvx|uvx|puy|pvy|uvy
+C p|u|s|v|w|x
+D pu|us|pv|uv|utw|vw|px|ux|sx|vx|wx|y
+case (0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 13, 15, 2, 6, 14, 4, 12, 8, 9] need [7, 3, 1, 10, 10, 2, 12, 4, 8, 8]
+A r|qt|quw|ptw|pqsx|puvx|quvx|psvx|qsvx|ptvx|puwx|pswx|qswx|qsy|puvy|quvy|psvy|ptvy|puwy|pswy
+B q|t|puv|psv|pw|uw|pux|psx|pvx|uvx|svx|swx|puy|sy|pvy|uvy
+C p|u|v|w|x
+D pu|s|pv|uv|utw|vw|px|ux|vx|wx|y
+case (1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 12, 8, 9] need [7, 5, 1, 10, 2, 2, 12, 4, 8, 8]
+A r|qut|qusv|qw|psw|ptw|qvx|puvx|psvx|ptvx|puwx|qvy|puvy|psvy|ptvy|puwy
+B pq|qu|ps|qs|t|puv|sv|pw|uw|sw|pux|pvx|uvx|puy|pvy|uvy
+C p|q|u|s|v|w|x
+D pu|us|pv|qv|uv|utw|vw|px|qx|ux|sx|vx|wx|y
+case (1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 12, 8, 9] need [7, 5, 1, 10, 10, 2, 12, 4, 8, 8]
+A r|qut|qw|ptw|pqusx|qvx|puvx|psvx|ptvx|puwx|pswx|qusy|qvy|puvy|psvy|ptvy|puwy|pswy
+B pq|qu|t|puv|psv|qsv|pw|uw|svw|pux|psx|qsx|pvx|uvx|svx|swx|puy|sy|pvy|uvy
+C p|q|u|v|w|x
+D pu|s|pv|qv|uv|utw|vw|px|qx|ux|vx|wx|y
+Verified 65536 pointwise tests and 4096 masks.
+relay.py
+families ['pqr', 'ust', 'v', 'wxy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 2, 3, 1]
+case (0, 0, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 10, 14, 4, 8, 12, 13] need [7, 3, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['q', 'v'], 'x': ['q']}
+A r|qt|put|psv|qsv|ptv|ptw|puvw|quvw|puvx|quvx|puvy|quvy
+B q|pu|s|t|pv|uv|pw|uw|vw|x
+C p|u|qs|st|v|w|sx
+D pus|qus|ust|puv|quv|usv|utv|puw|quw|psw|qsw|utw|stw|pvw|qvw|uvw|svw|tvw|qx|pux|psx|tx|pvx|uvx|svx|pwx|y
+case (0, 0, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 10, 14, 4, 8, 12, 13] need [7, 3, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|qt|put|psv|qsv|ptv|ptw|puvw|quvw|puvx|quvx|puvy|quvy
+B q|pu|s|t|pv|uv|pw|uw|vw|ux|vx
+C p|u|qs|st|v|w|x
+D pus|qus|ust|puv|quv|usv|utv|puw|quw|psw|qsw|utw|stw|pvw|qvw|uvw|svw|tvw|px|qux|qsx|utx|stx|qvx|uvx|svx|tvx|y
+case (0, 0, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 10, 14, 4, 8, 9, 13] need [7, 3, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['q', 'v'], 'x': ['v']}
+A r|qt|put|psv|qsv|ptv|ptw|puvw|quvw|ptx|puvx|quvx|puvy|quvy
+B q|pu|s|t|pv|uv|pw|uw|vw|px|ux|wx
+C p|u|qs|st|v|w|x
+D pus|qus|ust|puv|quv|usv|utv|puw|quw|psw|qsw|utw|stw|pvw|qvw|uvw|svw|tvw|pux|qux|psx|qsx|utx|stx|vx|y
+case (0, 0, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 10, 14, 4, 8, 9, 13] need [7, 3, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|qt|put|psv|qsv|ptv|ptw|puvw|quvw|ptx|puvx|quvx|puvy|quvy
+B q|pu|s|t|pv|uv|pw|uw|vw|px|ux|wx
+C p|u|qs|st|v|w|x
+D pus|qus|ust|puv|quv|usv|utv|puw|quw|psw|qsw|utw|stw|pvw|qvw|uvw|svw|tvw|pux|qux|psx|qsx|utx|stx|vx|y
+case (0, 1, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 6, 14, 4, 8, 12, 13] need [7, 3, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['q', 'v'], 'x': ['q']}
+A r|qt|put|ptv|ptw|puvw|quvw|psvw|qsvw|qsx|puvx|quvx|psvx|qsy|pusy|puvy|quvy|psvy|pswy
+B q|pu|s|t|pv|uv|pw|uw|vw|x
+C p|u|v|w
+D qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|pvw|qvw|uvw|svw|tvw|qx|pux|sx|tx|pvx|uvx|pwx|y
+case (0, 1, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 6, 14, 4, 8, 12, 13] need [7, 3, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|qt|put|ptv|ptw|puvw|quvw|psvw|qsvw|pqsx|pusx|puvx|quvx|psvx|qsvx|pswx|qsy|pusy|puvy|quvy|psvy|pswy
+B q|pu|s|t|pv|uv|pw|uw|vw|ux|vx
+C p|u|v|w|x
+D qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|pvw|qvw|uvw|svw|tvw|px|qux|utx|qvx|uvx|svx|tvx|y
+case (0, 1, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 6, 14, 4, 8, 9, 13] need [7, 3, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['q', 'v'], 'x': ['v']}
+A r|qt|put|ptv|ptw|puvw|quvw|psvw|qsvw|ptx|puvx|quvx|psvx|qsvx|qsy|pusy|puvy|quvy|psvy|pswy|psxy
+B q|pu|s|t|pv|uv|pw|uw|vw|px|ux|wx
+C p|u|v|w|x
+D qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|pvw|qvw|uvw|svw|tvw|pux|qux|psx|utx|vx|y
+case (0, 1, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 5, 15, 2, 6, 14, 4, 8, 9, 13] need [7, 3, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|qt|put|ptv|ptw|puvw|quvw|psvw|qsvw|ptx|puvx|quvx|psvx|qsvx|qsy|pusy|puvy|quvy|psvy|pswy|psxy
+B q|pu|s|t|pv|uv|pw|uw|vw|px|ux|wx
+C p|u|v|w|x
+D qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|pvw|qvw|uvw|svw|tvw|pux|qux|psx|utx|vx|y
+case (1, 0, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 8, 12, 13] need [7, 5, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|put|qut|qv|psv|ptv|ptw|qtw|puvw|puvx|qwx|puvy|pqwy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|qx|ux|vx
+C p|q|u|v|w|x
+D pqu|pus|qus|puv|usv|utv|pqw|puw|quw|psw|qsw|pvw|uvw|svw|tvw|px|qux|qsx|qtx|uvx|svx|tvx|y
+case (1, 0, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 8, 12, 13] need [7, 5, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|put|qut|qv|psv|ptv|ptw|qtw|puvw|puvx|qwx|puvy|pqwy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|qx|ux|vx
+C p|q|u|v|w|x
+D pqu|pus|qus|puv|usv|utv|pqw|puw|quw|psw|qsw|pvw|uvw|svw|tvw|px|qux|qsx|qtx|uvx|svx|tvx|y
+case (1, 0, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 8, 9, 13] need [7, 5, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|put|qut|qv|psv|ptv|ptw|qtw|puvw|ptx|puvx|puvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|px|ux|wx
+C p|q|u|v|w|x
+D pqu|pus|qus|puv|usv|utv|pqw|puw|quw|psw|qsw|pvw|uvw|svw|tvw|qx|pux|psx|vx|y
+case (1, 0, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 8, 9, 13] need [7, 5, 1, 14, 6, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|put|qut|qv|psv|ptv|ptw|qtw|puvw|ptx|puvx|puvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|px|ux|wx
+C p|q|u|v|w|x
+D pqu|pus|qus|puv|usv|utv|pqw|puw|quw|psw|qsw|pvw|uvw|svw|tvw|qx|pux|psx|vx|y
+case (1, 1, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 8, 12, 13] need [7, 5, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|pqs|pqt|qv|ptv|psw|qsw|ptw|qtw|puvw|qsx|qtx|puvx|psvx|puvy|psvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|qx|ux|vx
+C p|q|u|v|w|x
+D pqu|put|qut|st|puv|psv|utv|pqw|puw|quw|pvw|uvw|svw|tvw|px|qux|uvx|svx|tvx|y
+case (1, 1, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 8, 12, 13] need [7, 5, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['p']}
+A r|pqs|pqt|qv|ptv|psw|qsw|ptw|qtw|puvw|qsx|qtx|puvx|psvx|puvy|psvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|qx|ux|vx
+C p|q|u|v|w|x
+D pqu|put|qut|st|puv|psv|utv|pqw|puw|quw|pvw|uvw|svw|tvw|px|qux|uvx|svx|tvx|y
+case (1, 1, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 8, 9, 13] need [7, 5, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|pqs|pqt|qv|ptv|psw|qsw|ptw|qtw|puvw|psx|ptx|puvx|puvy|psvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|px|ux|wx
+C p|q|u|v|w|x
+D pqu|put|qut|st|puv|psv|utv|pqw|puw|quw|pvw|uvw|svw|tvw|qx|pux|vx|y
+case (1, 1, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 8, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 8, 9, 13] need [7, 5, 1, 14, 10, 2, 4, 8, 8, 8]
+virtual {'w': ['p', 'v'], 'x': ['v']}
+A r|pqs|pqt|qv|ptv|psw|qsw|ptw|qtw|puvw|psx|ptx|puvx|puvy|psvy
+B pq|pu|qu|s|t|pv|uv|pw|qw|uw|vw|px|ux|wx
+C p|q|u|v|w|x
+D pqu|put|qut|st|puv|psv|utv|pqw|puw|quw|pvw|uvw|svw|tvw|qx|pux|vx|y
+Verified 262144 pointwise tests and 16384 masks.
+bend.py
+families ['pqr', 'ust', 'vw', 'xy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 3, 2, 1]
+case (0,) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 15, 2, 10, 14, 4, 12, 8, 13] need [7, 3, 1, 14, 6, 2, 4, 4, 8, 8]
+virtual {'v': ['x'], 'x': ['q']}
+A r|qt|psv|qsv|ptv|puw|quw|psw|qsw|ptw|puvx|quvx|puvy|quvy
+B p|q|u|s|t|v|x
+C pq|pu|qu|ps|qs|pt|ut|st|pv|qv|uv|sv|tv|w|px|ux|sx|vx
+D puv|quv|utv|usvw|qx|pux|psx|tx|pvx|uvx|svx|pwx|uwx|swx|y
+case (1,) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 15, 2, 6, 14, 4, 12, 8, 13] need [7, 3, 1, 14, 10, 2, 4, 4, 8, 8]
+virtual {'v': ['x'], 'x': ['q']}
+A r|qt|ptv|puw|quw|psw|ptw|qsx|puvx|quvx|psvx|qsy|puvy|quvy|psvy
+B p|q|u|s|t|v|x
+C pq|pu|qu|ps|us|pt|ut|pv|qv|uv|sv|tv|w|px|ux|vx
+D qs|st|puv|quv|psv|utv|qx|pux|sx|tx|pvx|uvx|pwx|uwx|y
+Verified 32768 pointwise tests and 2048 masks.
+mirror.py
+Verified 196608 label tests and 12288 masks.
+reflex.py
+Verified 196608 label tests and 12288 masks.
+inner_bd.py
+families ['pqr', 'ust', 'vwx', 'y'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 2, 1, 3]
+case (0, 0, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 10, 14, 4, 12, 13, 8] need [11, 3, 1, 6, 6, 2, 12, 4, 4, 8]
+A r|qt|put|ptv|qsw|qsx|pusx|psvx|pty|puvy|quvy|psvy|qsvy|puwy|quwy|pswy|puxy|quxy|psxy
+B q|pu|s|t|pv|uv|w|py|uy|vy
+C qs|pus|st|puv|quv|psv|utv|qw|puw|sw|tw|pvw|x|puy|quy|psy|uty|pvy|qvy|uvy|svy|tvy|pwy|uwy
+D p|u|v|y
+case (0, 0, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 10, 14, 4, 12, 13, 8] need [11, 3, 1, 6, 6, 2, 12, 4, 4, 8]
+A r|qt|put|ptv|pqsw|pusw|psvw|qsx|pusx|psvx|pty|puvy|quvy|psvy|qsvy|puwy|quwy|pswy|qswy|puxy|quxy|psxy
+B q|pu|s|t|pv|uv|uw|py|uy|vy|wy
+C qs|pus|st|puv|quv|psv|utv|pw|quw|utw|x|puy|quy|psy|uty|pvy|qvy|uvy|svy|tvy|qwy|uwy|swy|twy
+D p|u|v|w|y
+case (0, 0, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 10, 14, 4, 5, 13, 8] need [11, 3, 1, 6, 6, 2, 12, 12, 4, 8]
+A r|qt|put|ptv|ptw|qsx|pusx|psvx|pswx|pty|puvy|quvy|psvy|qsvy|puwy|quwy|pswy|qswy|puxy|quxy|psxy
+B q|pu|s|t|pv|uv|pw|uw|vw|py|uy|vy
+C qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|x|puy|quy|psy|uty|pvy|qvy|uvy|svy|tvy|wy
+D p|u|v|w|y
+case (0, 0, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 10, 14, 4, 5, 13, 8] need [11, 3, 1, 6, 6, 2, 12, 12, 4, 8]
+A r|qt|put|ptv|ptw|qsx|pusx|psvx|pswx|pty|puvy|quvy|psvy|qsvy|puwy|quwy|pswy|qswy|puxy|quxy|psxy
+B q|pu|s|t|pv|uv|pw|uw|vw|py|uy|vy
+C qs|pus|st|puv|quv|psv|utv|puw|quw|psw|utw|x|puy|quy|psy|uty|pvy|qvy|uvy|svy|tvy|wy
+D p|u|v|w|y
+case (0, 1, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 6, 14, 4, 12, 13, 8] need [11, 3, 1, 6, 2, 2, 12, 4, 4, 8]
+A r|qt|put|ptv|psy|qsy|pty|puvy|quvy|puwy|quwy|puxy|quxy
+B q|pu|s|t|pv|uv|w|py|uy|vy
+C pus|qus|ust|puv|quv|psv|qsv|utv|stv|qw|puw|psw|tw|pvw|x|puy|quy|usy|uty|pvy|qvy|uvy|svy|tvy|pwy|uwy|swy
+D p|u|qs|st|v|sw|y
+case (0, 1, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 6, 14, 4, 12, 13, 8] need [11, 3, 1, 6, 2, 2, 12, 4, 4, 8]
+A r|qt|put|ptv|psy|qsy|pty|puvy|quvy|puwy|quwy|puxy|quxy
+B q|pu|s|t|pv|uv|uw|py|uy|vy|wy
+C pus|qus|ust|puv|quv|psv|qsv|utv|stv|pw|quw|qsw|utw|stw|x|puy|quy|usy|uty|pvy|qvy|uvy|svy|tvy|qwy|uwy|swy|twy
+D p|u|qs|st|v|w|y
+case (0, 1, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 6, 14, 4, 5, 13, 8] need [11, 3, 1, 6, 2, 2, 12, 12, 4, 8]
+A r|qt|put|ptv|ptw|psy|qsy|pty|puvy|quvy|puwy|quwy|puxy|quxy
+B q|pu|s|t|pv|uv|pw|uw|vw|py|uy|vy
+C pus|qus|ust|puv|quv|psv|qsv|utv|stv|puw|quw|psw|qsw|utw|stw|x|puy|quy|usy|uty|pvy|qvy|uvy|svy|tvy|wy
+D p|u|qs|st|v|w|y
+case (0, 1, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 9, 15, 2, 6, 14, 4, 5, 13, 8] need [11, 3, 1, 6, 2, 2, 12, 12, 4, 8]
+A r|qt|put|ptv|ptw|psy|qsy|pty|puvy|quvy|puwy|quwy|puxy|quxy
+B q|pu|s|t|pv|uv|pw|uw|vw|py|uy|vy
+C pus|qus|ust|puv|quv|psv|qsv|utv|stv|puw|quw|psw|qsw|utw|stw|x|puy|quy|usy|uty|pvy|qvy|uvy|svy|tvy|wy
+D p|u|qs|st|v|w|y
+case (1, 0, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 10, 14, 4, 12, 13, 8] need [11, 9, 1, 6, 6, 2, 12, 4, 4, 8]
+A r|pqs|pqt|psv|qsv|ptv|qtv|qsw|qtw|qy|pty|puvy|puwy|pswy|puxy|psxy
+B pq|pu|qu|s|t|pv|qv|uv|qw|uw|py|uy|vy|wy
+C pqu|put|qut|st|pqv|puv|quv|pw|quw|x|puy|psy|uty|pvy|uvy|svy|tvy|uwy|swy|twy
+D p|q|u|v|w|y
+case (1, 0, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 10, 14, 4, 12, 13, 8] need [11, 9, 1, 6, 6, 2, 12, 4, 4, 8]
+A r|pqs|pqt|psv|qsv|ptv|qtv|qsw|qtw|qy|pty|puvy|puwy|pswy|puxy|psxy
+B pq|pu|qu|s|t|pv|qv|uv|qw|uw|py|uy|vy|wy
+C pqu|put|qut|st|pqv|puv|quv|pw|quw|x|puy|psy|uty|pvy|uvy|svy|tvy|uwy|swy|twy
+D p|q|u|v|w|y
+case (1, 0, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 10, 14, 4, 5, 13, 8] need [11, 9, 1, 6, 6, 2, 12, 12, 4, 8]
+A r|pqs|pqt|psv|qsv|ptv|qtv|psw|ptw|qy|pty|puvy|puwy|puxy|psxy
+B pq|pu|qu|s|t|pv|qv|uv|pw|uw|vw|py|uy|vy
+C pqu|put|qut|st|pqv|puv|quv|qw|puw|x|puy|psy|uty|pvy|uvy|svy|tvy|wy
+D p|q|u|v|w|y
+case (1, 0, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 10, 14, 4, 5, 13, 8] need [11, 9, 1, 6, 6, 2, 12, 12, 4, 8]
+A r|pqs|pqt|psv|qsv|ptv|qtv|psw|ptw|qy|pty|puvy|puwy|puxy|psxy
+B pq|pu|qu|s|t|pv|qv|uv|pw|uw|vw|py|uy|vy
+C pqu|put|qut|st|pqv|puv|quv|qw|puw|x|puy|psy|uty|pvy|uvy|svy|tvy|wy
+D p|q|u|v|w|y
+case (1, 1, 0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 6, 14, 4, 12, 13, 8] need [11, 9, 1, 6, 2, 2, 12, 4, 4, 8]
+A r|put|qut|ptv|qtv|qvw|pqvx|qy|psy|pty|puvy|puwy|puxy
+B pq|pu|qu|s|t|pv|qv|uv|qw|uw|py|uy|vy|wy
+C pqu|pus|qus|pqv|puv|quv|psv|qsv|pw|quw|qsw|qtw|x|puy|usy|uty|pvy|uvy|svy|tvy|uwy|swy|twy
+D p|q|u|v|w|y
+case (1, 1, 0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 6, 14, 4, 12, 13, 8] need [11, 9, 1, 6, 2, 2, 12, 4, 4, 8]
+A r|put|qut|ptv|qtv|qvw|pqvx|qy|psy|pty|puvy|puwy|puxy
+B pq|pu|qu|s|t|pv|qv|uv|qw|uw|py|uy|vy|wy
+C pqu|pus|qus|pqv|puv|quv|psv|qsv|pw|quw|qsw|qtw|x|puy|usy|uty|pvy|uvy|svy|tvy|uwy|swy|twy
+D p|q|u|v|w|y
+case (1, 1, 1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 6, 14, 4, 5, 13, 8] need [11, 9, 1, 6, 2, 2, 12, 12, 4, 8]
+A r|put|qut|ptv|qtv|ptw|qy|psy|pty|puvy|puwy|puxy
+B pq|pu|qu|s|t|pv|qv|uv|pw|uw|vw|py|uy|vy
+C pqu|pus|qus|pqv|puv|quv|psv|qsv|qw|puw|psw|x|puy|usy|uty|pvy|uvy|svy|tvy|wy
+D p|q|u|v|w|y
+case (1, 1, 1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 4, 8]
+miss [1, 7, 15, 2, 6, 14, 4, 5, 13, 8] need [11, 9, 1, 6, 2, 2, 12, 12, 4, 8]
+A r|put|qut|ptv|qtv|ptw|qy|psy|pty|puvy|puwy|puxy
+B pq|pu|qu|s|t|pv|qv|uv|pw|uw|vw|py|uy|vy
+C pqu|pus|qus|pqv|puv|quv|psv|qsv|qw|puw|psw|x|puy|usy|uty|pvy|uvy|svy|tvy|wy
+D p|q|u|v|w|y
+Verified 262144 pointwise tests and 16384 masks.
+side_ac.py
+families ['pqru', 'st', 'vw', 'xy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 1, 3, 2]
+case ('BCD', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 3, 7, 15, 2, 14, 4, 12, 8, 10] need [11, 9, 9, 1, 6, 2, 12, 4, 8, 8]
+A u|prx|qrx|rsx|rvx|psvx|qsvx|ptvx|qtvx|rwx|pswx|qswx|ptwx|qtwx|ry|pvy|qvy|pwy|qwy
+B prs|qrs|t|psv|qsv|rsv|sw|psx|qsx|pvx|qvx|svx|pwx|qwx|psy|qsy|svy|pxy|qxy|vxy|wxy
+C p|q|s|v|w|x
+D r|ps|qs|pv|qv|sv|pw|qw|vw|px|qx|sx|vx|wx|y
+case ('BCD', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 3, 7, 15, 2, 14, 4, 12, 8, 10] need [11, 9, 9, 1, 6, 2, 12, 4, 8, 8]
+A u|prx|qrx|rsx|rvx|psvx|qsvx|ptvx|qtvx|rwx|pswx|qswx|ptwx|qtwx|ry|pvy|qvy|pwy|qwy
+B prs|qrs|t|psv|qsv|rsv|sw|psx|qsx|pvx|qvx|svx|pwx|qwx|psy|qsy|svy|pxy|qxy|vxy|wxy
+C p|q|s|v|w|x
+D r|ps|qs|pv|qv|sv|pw|qw|vw|px|qx|sx|vx|wx|y
+case ('BDC', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 3, 11, 15, 2, 14, 4, 12, 8, 10] need [11, 9, 1, 1, 6, 2, 12, 4, 8, 8]
+A u|rw|rvx|psvx|qsvx|ptvx|qtvx|pswx|qswx|ptwx|qtwx|pvy|qvy|rvy|pwy|qwy
+B rs|t|psv|qsv|sw|prx|qrx|psx|qsx|pvx|qvx|svx|pwx|qwx|psy|qsy|svy|pxy|qxy|rxy|vxy|wxy
+C p|q|r|s|v|w|x
+D pr|qr|ps|qs|pv|qv|rv|sv|pw|qw|vw|px|qx|rx|sx|vx|wx|y
+case ('BDC', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 3, 11, 15, 2, 14, 4, 12, 8, 10] need [11, 9, 1, 1, 6, 2, 12, 4, 8, 8]
+A u|rv|psvx|qsvx|ptvx|qtvx|rwx|pswx|qswx|ptwx|qtwx|pvy|qvy|pwy|qwy|rwy
+B t|psv|qsv|sw|prx|qrx|psx|qsx|rsx|pvx|qvx|svx|pwx|qwx|psy|qsy|rsy|svy|pxy|qxy|rxy|vxy|wxy
+C p|q|r|s|v|w|x
+D ps|qs|rs|pv|qv|sv|pw|qw|rw|vw|px|qx|rx|sx|vx|wx|y
+case ('CBD', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 7, 15, 2, 14, 4, 12, 8, 10] need [11, 11, 9, 1, 6, 2, 12, 4, 8, 8]
+A u|qsx|rsx|psvx|ptvx|qtvx|rtvx|pswx|ptwx|qtwx|rtwx|qy|ry|pvy|pwy
+B pqs|prs|t|psv|qsv|rsv|sw|pqx|prx|psx|pvx|qvx|rvx|svx|pwx|qwx|rwx|psy|svy|pxy|vxy|wxy
+C p|s|v|w|x
+D q|r|ps|pv|sv|pw|vw|px|sx|vx|wx|y
+case ('CBD', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 7, 15, 2, 14, 4, 12, 8, 10] need [11, 11, 9, 1, 6, 2, 12, 4, 8, 8]
+A u|qsx|rsx|psvx|ptvx|qtvx|rtvx|pswx|ptwx|qtwx|rtwx|qy|ry|pvy|pwy
+B pqs|prs|t|psv|qsv|rsv|sw|pqx|prx|psx|pvx|qvx|rvx|svx|pwx|qwx|rwx|psy|svy|pxy|vxy|wxy
+C p|s|v|w|x
+D q|r|ps|pv|sv|pw|vw|px|sx|vx|wx|y
+case ('CDB', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 13, 15, 2, 14, 4, 12, 8, 10] need [11, 11, 3, 1, 6, 2, 12, 4, 8, 8]
+A u|rt|rsw|qstx|psvx|qsvx|rsvx|ptvx|qtvx|pswx|qswx|ptwx|qtwx|qty|psvy|qsvy|rsvy|ptvy|pswy|qswy|ptwy
+B r|t|psv|qsv|pw|sw|psx|qsx|pvx|qvx|svx|qwx|qy|psy|pvy|svy
+C p|s|v|w|x
+D q|ps|pv|sv|prw|ptw|vw|px|sx|vx|wx|y
+case ('CDB', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 5, 13, 15, 2, 14, 4, 12, 8, 10] need [11, 11, 3, 1, 6, 2, 12, 4, 8, 8]
+A u|rt|rsw|qstx|psvx|qsvx|rsvx|ptvx|qtvx|pswx|qswx|ptwx|qtwx|qty|psvy|qsvy|rsvy|ptvy|pswy|qswy|ptwy
+B r|t|psv|qsv|pw|sw|psx|qsx|pvx|qvx|svx|qwx|qy|psy|pvy|svy
+C p|s|v|w|x
+D q|ps|pv|sv|prw|ptw|vw|px|sx|vx|wx|y
+case ('DBC', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 9, 11, 15, 2, 14, 4, 12, 8, 10] need [11, 3, 1, 1, 6, 2, 12, 4, 8, 8]
+A u|prt|rw|qsw|qtw|rvx|psvx|qsvx|ptvx|qtvx|pswx|ptwx|rvy|psvy|qsvy|ptvy|qtvy|pswy|ptwy
+B pr|qr|qs|rs|t|psv|pw|qw|sw|psx|pvx|qvx|svx|psy|pvy|qvy|svy
+C p|q|r|s|v|w|x
+D pq|ps|pv|qv|rv|sv|ptw|vw|px|qx|rx|sx|vx|wx|y
+case ('DBC', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 9, 11, 15, 2, 14, 4, 12, 8, 10] need [11, 3, 1, 1, 6, 2, 12, 4, 8, 8]
+A u|rv|qtv|qsvw|psvx|qsvx|ptvx|rwx|pswx|qswx|ptwx|qtwx|psvy|qsvy|ptvy|rwy|pswy|qswy|ptwy|qtwy
+B qr|t|qv|psv|pw|qw|sw|prx|psx|qsx|rsx|pvx|svx|pry|psy|qsy|rsy|pvy|svy
+C p|q|r|s|v|w|x
+D pr|ps|qs|rs|pv|sv|rw|ptw|qtw|vw|px|qx|rx|sx|vx|wx|y
+case ('DCB', 0) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 9, 13, 15, 2, 14, 4, 12, 8, 10] need [11, 3, 3, 1, 6, 2, 12, 4, 8, 8]
+A u|rt|qtv|qsw|rsw|qtw|psvx|qsvx|rsvx|ptvx|pswx|ptwx|psvy|qsvy|rsvy|ptvy|pswy|ptwy
+B r|qs|t|qv|psv|pw|qw|sw|psx|pvx|svx|psy|pvy|svy
+C p|q|s|v|w|x
+D pq|ps|pv|sv|prw|ptw|vw|px|qx|sx|vx|wx|y
+case ('DCB', 1) source [1, 1, 1, 1, 2, 2, 4, 4, 8, 8]
+miss [1, 9, 13, 15, 2, 14, 4, 12, 8, 10] need [11, 3, 3, 1, 6, 2, 12, 4, 8, 8]
+A u|rt|qtv|qsw|rsw|qtw|psvx|qsvx|rsvx|ptvx|pswx|ptwx|psvy|qsvy|rsvy|ptvy|pswy|ptwy
+B r|qs|t|qv|psv|pw|qw|sw|psx|pvx|svx|psy|pvy|svy
+C p|q|s|v|w|x
+D pq|ps|pv|sv|prw|ptw|vw|px|qx|sx|vx|wx|y
+Verified 196608 pointwise tests and 12288 masks.
+turn_simple.py
+families ['pqr', 'ust', 'vw', 'xy'] names ['p', 'q', 'r', 'u', 's', 't', 'v', 'w', 'x', 'y'] caps [0, 1, 3, 2]
+case (1, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 11, 15, 2, 10, 14, 4, 12, 8, 9] need [7, 5, 1, 14, 6, 2, 4, 4, 8, 8]
+virtual {'v': ['x', 'y'], 'x': ['p']}
+A r|qut|qw|psw|ptw|qvx|puvx|psvx|ptvx|puwx|qvy|puvy|psvy|ptvy|puwy
+B pq|qu|ps|qs|t|puv|pw|uw|sw|pux|pvx|uvx|svx|puy|pvy|uvy|svy
+C p|q|u|s|v|w|x
+D pu|us|pv|qv|uv|sv|utw|vw|px|qx|ux|sx|vx|wx|y
+case (1, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 11, 15, 2, 6, 14, 4, 12, 8, 9] need [7, 5, 1, 14, 10, 2, 4, 4, 8, 8]
+virtual {'v': ['x', 'y'], 'x': ['p']}
+A r|qut|qw|ptw|pqusx|qvx|puvx|psvx|ptvx|puwx|pswx|qusy|qvy|puvy|psvy|ptvy|puwy|pswy
+B pq|qu|t|puv|psv|qsv|pw|uw|svw|pux|psx|qsx|pvx|uvx|svx|swx|puy|sy|pvy|uvy
+C p|q|u|v|w|x
+D pu|s|pv|qv|uv|utw|vw|px|qx|ux|vx|wx|y
+case (0, 0) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 13, 15, 2, 10, 14, 4, 12, 8, 9] need [7, 3, 1, 14, 6, 2, 4, 4, 8, 8]
+virtual {'v': ['x', 'y'], 'x': ['p']}
+A r|qt|quw|psw|qsw|ptw|puvx|quvx|psvx|qsvx|ptvx|puwx|puvy|quvy|psvy|qsvy|ptvy|puwy
+B q|ps|t|puv|pw|uw|sw|pux|pvx|uvx|svx|puy|pvy|uvy|svy
+C p|u|s|v|w|x
+D pu|us|pv|uv|sv|utw|vw|px|ux|sx|vx|wx|y
+case (0, 1) source [1, 1, 1, 2, 2, 2, 4, 4, 8, 8]
+miss [1, 13, 15, 2, 6, 14, 4, 12, 8, 9] need [7, 3, 1, 14, 10, 2, 4, 4, 8, 8]
+virtual {'v': ['x', 'y'], 'x': ['p']}
+A r|qt|quw|ptw|pqsx|puvx|quvx|psvx|qsvx|ptvx|puwx|pswx|qswx|qsy|puvy|quvy|psvy|ptvy|puwy|pswy
+B q|t|puv|psv|pw|uw|pux|psx|pvx|uvx|svx|swx|puy|sy|pvy|uvy
+C p|u|v|w|x
+D pu|s|pv|uv|utw|vw|px|ux|vx|wx|y
+Verified 65536 pointwise tests and 4096 masks.

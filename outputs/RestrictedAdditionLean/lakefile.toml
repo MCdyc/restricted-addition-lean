@@ -1,0 +1,6 @@
+name = "RestrictedAddition"
+version = "1.0.0"
+defaultTargets = ["RestrictedAddition"]
+
+[[lean_lib]]
+name = "RestrictedAddition"

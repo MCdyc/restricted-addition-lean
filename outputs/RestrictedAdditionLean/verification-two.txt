@@ -1,0 +1,15 @@
+'RA.Fork.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fork.overflow_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fork.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_no_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_no_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_not_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.five_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.fork_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.via_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TwoMissing
+Supplement checked in clean build. Exit code 0.

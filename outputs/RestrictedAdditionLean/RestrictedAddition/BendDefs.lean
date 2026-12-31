@@ -1,0 +1,75 @@
+import RestrictedAddition.QuadPay
+import RestrictedAddition.QuadOrder
+
+namespace RA.Bend
+open Pair Grouped
+
+structure Mask where
+  p : Bool
+  q : Bool
+  r : Bool
+  u : Bool
+  s : Bool
+  t : Bool
+  v : Bool
+  w : Bool
+  x : Bool
+  y : Bool
+
+structure Out where
+  a : Bool
+  b : Bool
+  c : Bool
+  d : Bool
+
+def le (m n : Mask) : Prop :=
+  (m.p → n.p) ∧ (m.q → n.q) ∧ (m.r → n.r) ∧ (m.u → n.u) ∧ (m.s → n.s) ∧
+  (m.t → n.t) ∧ (m.v → n.v) ∧ (m.w → n.w) ∧ (m.x → n.x) ∧ (m.y → n.y)
+
+def sub (m n : Out) : Prop := (m.a → n.a) ∧ (m.b → n.b) ∧ (m.c → n.c) ∧ (m.d → n.d)
+
+/-- D contacts Q, and C contacts X. The order AC before AB is fixed,
+while g records BC before BD. -/
+def need (g : Bool) (m : Mask) (k : Out) : Mask :=
+  let x := k.d && (m.q || (k.a && k.b))
+  ⟨k.a && k.b && k.c, k.a && k.b, k.a,
+    k.b && k.c && k.d, k.b && (if g then k.d else k.c), k.b,
+    k.c && (m.x || x), k.c, x, k.d⟩
+
+def more (g : Bool) (m : Mask) (k : Out) : Mask :=
+  let n := need g m k
+  ⟨m.p || n.p, m.q || n.q, m.r || n.r, m.u || n.u, m.s || n.s, m.t || n.t,
+   m.v || n.v, m.w || n.w, m.x || n.x, m.y || n.y⟩
+
+def parents (g : Bool) (m : Mask) (k : Out) : Out :=
+  let n := need g m k
+  ⟨(m.p && n.p) || (m.q && n.q) || (m.r && n.r),
+   (m.u && n.u) || (m.s && n.s) || (m.t && n.t),
+   (m.v && n.v) || (m.w && n.w), (m.x && n.x) || (m.y && n.y)⟩
+
+def ban (g : Bool) (m : Mask) : Out :=
+  ⟨m.p || m.q || m.r || m.y,
+   m.r || m.u || m.s || m.t,
+   m.q || m.r || (g && m.s) || m.t || m.v || m.w || m.y,
+   m.r || (!g && m.s) || m.t || m.w || m.x || m.y⟩
+
+def known (es : History) (a b c d i : Nat) : Out :=
+  ⟨reaches i a es,reaches i b es,reaches i c es,reaches i d es⟩
+
+def count (o : Out) := o.a.toNat + o.b.toNat + o.c.toNat + o.d.toNat
+def newCost (x k : Out) : Nat :=
+  count ⟨x.a && !k.a,x.b && !k.b,x.c && !k.c,x.d && !k.d⟩
+
+structure Certificate (es : History) (L : List Nat) (a b c d : Nat)
+    (g : Bool) (S : Nat → Mask) : Prop where
+  pa : ∀ i ∈ L, Parents es a i → (parents g (S i) (known es a b c d i)).a
+  pb : ∀ i ∈ L, Parents es b i → (parents g (S i) (known es a b c d i)).b
+  pc : ∀ i ∈ L, Parents es c i → (parents g (S i) (known es a b c d i)).c
+  pd : ∀ i ∈ L, Parents es d i → (parents g (S i) (known es a b c d i)).d
+  edge : ∀ i ∈ L, ∀ j ∈ L, (i,j) ∈ es → le (S j) (more g (S i) (known es a b c d i))
+  ma : ∀ i ∈ L, (ban g (S i)).a → (a,i) ∉ es
+  mb : ∀ i ∈ L, (ban g (S i)).b → (b,i) ∉ es
+  mc : ∀ i ∈ L, (ban g (S i)).c → (c,i) ∉ es
+  md : ∀ i ∈ L, (ban g (S i)).d → (d,i) ∉ es
+
+end RA.Bend

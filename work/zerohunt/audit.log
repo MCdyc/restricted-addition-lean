@@ -1,0 +1,5 @@
+arithmetic: 64 assignments, unary and inequality checks passed
+structural clauses accept the ten-point equality example with a forced contact cycle
+logs: all 20 required parameter pairs present and reported unsat
+formula sizes and variable counts match all reported runs
+This script does not verify proofs of unsatisfiability.

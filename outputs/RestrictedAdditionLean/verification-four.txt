@@ -1,0 +1,884 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [885/889] Built RestrictedAddition.InsertExample (1.8s)
+✔ [887/889] Built RestrictedAddition (1.0s)
+Build completed successfully (889 jobs).
+def RA.PositiveGreedy : Prop :=
+∀ (n K : Nat) (a : State), 0 < n → 0 < K → (∀ (i : Nat), i < n → 0 < a i) → Solved n K a
+def RA.UniformSet : Prop :=
+∀ (n m : Nat) (es : History),
+  0 < m → inside (List.range n) es → fresh es → RowBound n m es → List.length es ≤ unitBound n m
+RA.positive_of_uniform (u : UniformSet) : PositiveGreedy
+RA.solved_five {n K : Nat} (hn : n ≤ 5) (a : State) : Solved n K a
+RA.solved_small {n m K : Nat} {a : State} (hm : PrefixSize n K (sortedValues n a) m) (ht : m ≤ 3) : Solved n K a
+RA.input_counterexample {n K : Nat} {a : State} {es : History} (hl : Legal (List.range n) K a es)
+  (bad : List.length (unsortedPlan n K a) < List.length es) :
+  ∃ fs m,
+    Legal (List.range n) K (sortedValues n a) fs ∧
+      List.length fs = List.length es ∧ Obstruction n m K (sortedValues n a) fs
+RA.certified (xs : List Nat) (K r m L : Nat) (hc : check xs.length K (values xs) r m = true)
+  (hg : greedy xs.length K (sortedValues xs.length (values xs)) = L) : Exact xs.length K (values xs) L
+'RA.plan_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.plan_length' depends on axioms: [propext]
+'RA.sorted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.unsortedPlan_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.unsortedPlan_length' depends on axioms: [propext, Classical.choice]
+'RA.dag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.forward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.exists_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.prune_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.prune_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.layers_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.equal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.small_rows_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.original_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.expanded_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.expanded_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.general_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.sample₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.sample₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.smallPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.cycle_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.cycle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+3
+2
+10
+16
+10
+(15, 6)
+def RA.Remaining : Prop :=
+∀ (n m : Nat) (es : History),
+  4 ≤ m →
+    m + 3 ≤ n →
+      inside (List.range n) es →
+        fresh es →
+          RowBound n m es →
+            List.length es = unitBound n m + 1 →
+              2 ≤ (exceptions n es).length → (∀ (V : List Nat), V.Perm (List.range n) → ¬Blocks es V) → False
+RA.uniform_three_bounds {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) :
+  List.length es ≤
+    unitBound n m +
+      min (unitBound (m - 1) (m - 1))
+        (min (unitBound (n - m - 1) (n - m - 1)) (unitBound (exceptions n es).length (exceptions n es).length))
+RA.uniform_multi_sharp {R W : List Nat} {es : History} {n m : Nat} (hm : 0 < m) (hi : inside (List.range n) es)
+  (hf : fresh es) (hr : RowBound n m es) (hp : (R ++ W).Perm (List.range n)) (hc : CleanRows es W)
+  (small : R.length ≤ m) : List.length es + unitBound R.length R.length ≤ unitBound n m + allowance R es
+RA.uniform_one_row {n v m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (hv : v < n) (hc : ExceptOne es v) : List.length es ≤ unitBound n m
+RA.uniform_blocks {n m : Nat} {V : List Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (hp : V.Perm (List.range n)) (h : Blocks es V) : List.length es ≤ unitBound n m
+RA.uniform_iff_remaining : UniformSet ↔ Remaining
+'RA.source_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.full_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.many_nonfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.matching_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_missing_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_complement_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.before_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_multi_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.checkRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.refutes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.disprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.overlapping_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.dense_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.dense_no_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+([0], [4, 7])
+(26, 26, false)
+structure RA.HardSCC (n m : Nat) (es : History) : Prop
+number of parameters: 3
+fields:
+  RA.HardSCC.large : 4 ≤ m
+  RA.HardSCC.far : m + 3 ≤ n
+  RA.HardSCC.local_three : InternalTriple n es
+  RA.HardSCC.three : 3 ≤ (exceptions n es).length
+  RA.HardSCC.few : (exceptions n es).length < unitBound m m
+  RA.HardSCC.interacts : ∀ (R L : List Nat), (R ++ L).Perm (List.range n) → CleanRows es L → Grouped.Tangled es L R
+  RA.HardSCC.unordered : ∀ (R L : List Nat), (R ++ L).Perm (List.range n) → CleanRows es L → ¬Grouped.Ordered es L R
+  RA.HardSCC.cost : ∀ (R L : List Nat) (w : Nat),
+      (R ++ L).Perm (List.range n) → CleanRows es L → Grouped.Plan es L 0 R w → unitBound R.length R.length < w
+constructor:
+  RA.HardSCC.mk {n m : Nat} {es : History} (large : 4 ≤ m) (far : m + 3 ≤ n) (local_three : InternalTriple n es)
+    (three : 3 ≤ (exceptions n es).length) (few : (exceptions n es).length < unitBound m m)
+    (interacts : ∀ (R L : List Nat), (R ++ L).Perm (List.range n) → CleanRows es L → Grouped.Tangled es L R)
+    (unordered : ∀ (R L : List Nat), (R ++ L).Perm (List.range n) → CleanRows es L → ¬Grouped.Ordered es L R)
+    (cost :
+      ∀ (R L : List Nat) (w : Nat),
+        (R ++ L).Perm (List.range n) → CleanRows es L → Grouped.Plan es L 0 R w → unitBound R.length R.length < w) :
+    HardSCC n m es
+RA.uniform_components {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (no : ¬InternalTriple n es) : List.length es ≤ unitBound n m
+RA.uniform_interactions {es : History} {n m : Nat} {L R : List Nat} (hm : 0 < m) (hi : inside (List.range n) es)
+  (hf : fresh es) (hr : RowBound n m es) (p : (R ++ L).Perm (List.range n)) (hc : CleanRows es L)
+  (no : ¬Grouped.Tangled es L R) : List.length es ≤ unitBound n m
+RA.uniform_four_bounds {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) :
+  have r := (exceptions n es).length;
+  List.length es ≤
+    unitBound n m +
+      min (unitBound (m - 1) (m - 1))
+        (min (unitBound (n - m - 1) (n - m - 1)) (min (unitBound r r - r / 2) (unitBound m m - r)))
+RA.uniform_iff_remaining_scc : UniformSet ↔ RemainingSCC
+'RA.Pair.area_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.area_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.split_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.pair_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.pair_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.pair_charge_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Pair.append_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.last_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.internal_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.components_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.room_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.plan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.plan_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.zone_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.component_of_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_interactions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.exception_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.GroupExample.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.GroupExample.tight' does not depend on any axioms
+'RA.GroupExample.exceptional_rows' does not depend on any axioms
+'RA.GroupExample.by_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.hard_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_scc_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+([4, 5, 6], 15, 15, false)
+def RA.StrongOverflow : Prop :=
+∀ (B : List Nat) (g : History) (h : Nat),
+  B.Nodup →
+    inside B g →
+      fresh g →
+        (∀ (x : Nat), x ∈ B → ∀ (y : Nat), y ∈ B → SameComponent g x y) →
+          2 ≤ h → h < B.length → List.length g ≤ unitBound B.length h + rowOverflow B g h
+def RA.RemainingThree : Prop :=
+∀ (n : Nat) (B : List Nat) (g : History) (h : Nat),
+  StrongCore n B g h → List.length g ≤ unitBound B.length h + rowOverflow B g h
+RA.uniform_complete_components {es : History} {n m : Nat} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es)
+  (ok :
+    ∀ (D B : List Nat), CriticalBlock n m es D B → GoodBlock m (Pair.induced es B) (exceptions n (Pair.induced es B))) :
+  List.length es ≤ unitBound n m
+RA.positive_of_remaining_three (r : RemainingThree) : PositiveGreedy
+'RA.Grouped.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.allocation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.mark_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.mark_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.hidden_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.hidden_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.allocation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.sharp_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.flex_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tri.no_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tri.no_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tri.via_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.rigid_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_unrigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.split_source_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.build_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.all_safe' does not depend on any axioms
+'RA.Tour.all_enough' does not depend on any axioms
+'RA.Tour.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.tour_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.tour_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_complete_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.mark_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.top_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.sharp_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.three_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_two_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_exposed_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.cycle_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.cycle_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.cycle_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.by_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.transitive_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.transitive_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.TriExample.by_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.local_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.critical_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.critical_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.pad_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.attach_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.critical_loss_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_component_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_complete_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_complete_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_on_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.width_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.degree_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_strong_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_exception_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.best_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.strong_core_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_remaining_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_strong_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RA.Gate.ThreeBound : Prop :=
+∀ (es : History) (L R : List Nat) (t : Nat),
+  Grouped.Setup es L R t → 3 ≤ t → R.length = 3 → List.length es ≤ unitBound (3 + L.length) (t + 1)
+def RA.Gate.EarlyMissing : Prop :=
+∀ (es : History) (L : List Nat) (a b c t : Nat) (ab bc ca : History),
+  Gate.Residue es L a b c t ab bc ca →
+    ¬(a, b) ∈ es → List.length ab < List.length bc → List.length es ≤ unitBound (3 + L.length) (t + 1)
+def RA.RemainingChain : Prop :=
+∀ (n : Nat) (B : List Nat) (g : History) (h : Nat),
+  StrongCore n B g h →
+    ((exceptions n g).length = 3 → LastTriple n B g) → List.length g ≤ unitBound B.length h + rowOverflow B g h
+RA.uniform_star_components {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es)
+  (ok :
+    ∀ (D B : List Nat),
+      CriticalBlock n m es D B →
+        have g := Pair.induced es B;
+        have R := exceptions n g;
+        R.length ≤ 3 ∧ (R.length = 3 → Gate.Star g R ∨ Gate.Clear g R)) :
+  List.length es ≤ unitBound n m
+RA.Gate.early_of_violation {es : History} {R L : List Nat} {t : Nat} (w : Grouped.Setup es L R t) (sm : 3 ≤ t)
+  (three : R.length = 3) (bad : unitBound (3 + L.length) (t + 1) < List.length es) :
+  ∃ a b c ab bc ca,
+    [a, b, c].Perm R ∧ Gate.Residue es L a b c t ab bc ca ∧ ¬(a, b) ∈ es ∧ List.length ab < List.length bc
+RA.uniform_three_of_early (early : Gate.EarlyMissing) {n m : Nat} {es : History} (hm : 0 < m)
+  (hi : inside (List.range n) es) (hf : fresh es) (hr : RowBound n m es)
+  (few : ∀ (D B : List Nat), CriticalBlock n m es D B → (exceptions n (Pair.induced es B)).length ≤ 3) :
+  List.length es ≤ unitBound n m
+RA.input_chain_core {n : Nat} {es : History} {K : Nat} {a : State} (hl : Legal (List.range n) K a es)
+  (bad : List.length (unsortedPlan n K a) < List.length es) :
+  ∃ fs m D B h,
+    Legal (List.range n) K (sortedValues n a) fs ∧
+      List.length fs = List.length es ∧
+        Obstruction n m K (sortedValues n a) fs ∧
+          have g := expanded n m K (sortedValues n a) fs;
+          CriticalBlock (n + (m - 1)) m g D B ∧
+            StrongCore (n + (m - 1)) B (Pair.induced g B) h ∧
+              ((exceptions (n + (m - 1)) (Pair.induced g B)).length = 3 →
+                  LastTriple (n + (m - 1)) B (Pair.induced g B)) ∧
+                unitBound B.length h + rowOverflow B (Pair.induced g B) h < List.length (Pair.induced g B)
+'RA.Pair.last_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tour.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.strong_core_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.hidden_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.along_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.along_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.local_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.critical_not_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.soft_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.no_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.setup_perm' depends on axioms: [propext, Quot.sound]
+'RA.Gate.at_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.bound_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.gate_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.gate_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.build_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.build_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.ChainPattern.no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.early_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.chain_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.chain_restrict' depends on axioms: [propext]
+'RA.Gate.critical_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.clear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.covered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.gate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.gate_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.forced_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.restrict_path' depends on axioms: [propext]
+'RA.Gate.arrow_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.via_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.clear_perm' depends on axioms: [propext]
+'RA.Gate.clear_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.gap_of_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.last_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.last_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.cut_cargo' depends on axioms: [propext]
+'RA.Gate.contact_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.at_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.empty_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.empty_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.points_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.pair_count_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.pair_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.pair_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.toC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.toB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.arrow_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.OneWay.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.residue_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.ReverseCycle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.reverse_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.arrow_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.arrow_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.all_safe' does not depend on any axioms
+'RA.Gate.all_enough' does not depend on any axioms
+'RA.Gate.single_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.no_flex_of_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.after_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.late_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.other_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.three_iff_early_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_of_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Five.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.AtTime.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.AtTime.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.AtTime.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.wheel_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.wheel_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.wheel_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.wheel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Wheel.wheel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.width_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.overflow_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.predecessor_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.predecessor_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.clear_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.NoneSeed.by_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.OneSeed.by_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ForkSeed.by_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.JoinSeed.by_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ChainSeed.by_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.noLongR_of_false' depends on axioms: [propext, Quot.sound]
+'RA.MissingHunt.NoneSeed.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.NoneSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.OneSeed.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.OneSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ForkSeed.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ForkSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.JoinSeed.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.JoinSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ChainSeed.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ChainSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.NonePositive.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.NonePositive.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.OnePositive.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.OnePositive.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ForkPositive.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ForkPositive.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.JoinPositive.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.JoinPositive.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ChainPositive.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.MissingHunt.ChainPositive.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.covered_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.covered_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.local_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.critical_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_clear_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_gate_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Gate.three_iff_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_three_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.missing_core_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_remaining_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_missing_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_gate_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_clear_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_no_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_one_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_no_hard_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.chain_core_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_remaining_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_chain_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_chain_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_star_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_chain_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RA.ThreePerComponent : Nat → History → Prop :=
+fun n es =>
+  ∀ (B : List Nat),
+    B.Nodup →
+      B ⊆ List.range n →
+        B ≠ [] →
+          (∀ (x : Nat), x ∈ B → ∀ (y : Nat), y ∈ B → SameComponent es x y) →
+            (∀ (x : Nat), x ∈ B → ∀ (y : Nat), SameComponent es x y → y ∈ B) →
+              (exceptions n (Pair.induced es B)).length ≤ 3
+def RA.RemainingFour : Prop :=
+∀ (n : Nat) (B : List Nat) (g : History) (h : Nat),
+  StrongCore n B g h → 4 ≤ (exceptions n g).length → List.length g ≤ unitBound B.length h + rowOverflow B g h
+RA.three_bound : Gate.ThreeBound
+RA.uniform_three {n m : Nat} {es : History} {R L : List Nat} (hm : 0 < m) (hi : inside (List.range n) es)
+  (hf : fresh es) (hr : RowBound n m es) (p : (R ++ L).Perm (List.range n)) (hc : CleanRows es L)
+  (three : R.length = 3) : List.length es ≤ unitBound n m
+RA.uniform_three_per_component {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (few : ThreePerComponent n es) : List.length es ≤ unitBound n m
+RA.uniform_three_components {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es)
+  (few : ∀ (D B : List Nat), CriticalBlock n m es D B → (exceptions n (Pair.induced es B)).length ≤ 3) :
+  List.length es ≤ unitBound n m
+RA.weighted_three_components {n m : Nat} {es : History} {K : Nat} {a : State} (hm : PrefixSize n K a m) (hpos : 0 < m)
+  (hs : monoOn n a) (hl : Legal (List.range n) K a es)
+  (few :
+    ∀ (D B : List Nat),
+      CriticalBlock (n + (m - 1)) m (expanded n m K a es) D B →
+        (exceptions (n + (m - 1)) (Pair.induced (expanded n m K a es) B)).length ≤ 3) :
+  List.length es ≤ greedy n K a
+RA.input_four_core {n : Nat} {es : History} {K : Nat} {a : State} (hl : Legal (List.range n) K a es)
+  (bad : List.length (unsortedPlan n K a) < List.length es) :
+  ∃ fs m D B h,
+    Legal (List.range n) K (sortedValues n a) fs ∧
+      List.length fs = List.length es ∧
+        Obstruction n m K (sortedValues n a) fs ∧
+          have g := expanded n m K (sortedValues n a) fs;
+          CriticalBlock (n + (m - 1)) m g D B ∧
+            StrongCore (n + (m - 1)) B (Pair.induced g B) h ∧
+              4 ≤ (exceptions (n + (m - 1)) (Pair.induced g B)).length ∧
+                unitBound B.length h + rowOverflow B (Pair.induced g B) h < List.length (Pair.induced g B)
+'RA.Early.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.disBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.disAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.disAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.final_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.early_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.nle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.nlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.nunion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.nover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.nsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.la' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.passA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.passB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.passC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.lateB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.lateC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.wtB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Early.wtC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_per_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_three_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.four_core_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_four_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+([0, 1, 2], 24, 24)
+([0, 1, 2], 15, 15, false)
+([0, 1, 6], 15, 15, false)
+[[0, 2, 4, 5], [0, 1, 3, 6], [2, 4, 5], [0, 1, 3, 4], [0, 1, 4], [0, 4, 5, 6], [0, 1, 3, 6]]
+structure RA.ReducedCore (n : Nat) (V : List Nat) (g : History) (h : Nat) : Prop
+number of parameters: 4
+parents:
+  RA.ReducedCore.toStrongCore : StrongCore n V g h
+fields:
+  RA.StrongCore.nd : V.Nodup
+  RA.StrongCore.sub : V ⊆ List.range n
+  RA.StrongCore.hi : inside V g
+  RA.StrongCore.hf : fresh g
+  RA.StrongCore.strong : ∀ (x : Nat), x ∈ V → ∀ (y : Nat), y ∈ V → SameComponent g x y
+  RA.StrongCore.large : 4 ≤ h
+  RA.StrongCore.far : h + 3 ≤ V.length
+  RA.StrongCore.below : low V g (h - 1) + 2 ≤ h
+  RA.StrongCore.above : h ≤ low V g h
+  RA.StrongCore.many : 3 ≤ (exceptions n g).length
+  RA.StrongCore.few : (exceptions n g).length < unitBound h h
+  RA.StrongCore.triple : (exceptions n g).length = 3 → ¬CompletePairs g (exceptions n g) ∧ SharpRows g (exceptions n g)
+  RA.ReducedCore.oneWay : ∀ (x : Nat), x ∈ V → ∀ (y : Nat), y ∈ V → SameComponent (forwardOnly g) x y
+  RA.ReducedCore.cuts : ∀ (X Y : List Nat),
+      (Y ++ X).Perm V →
+        X ≠ [] →
+          Y ≠ [] →
+            List.length (Pair.induced g X) + List.length (Pair.induced g Y) + (List.map (width Y g) X).sum <
+              List.length g
+  RA.ReducedCore.sparse : SparseRows g (exceptions n g) 0
+  RA.ReducedCore.robust : ∀ (f : History),
+      List.Sublist f g →
+        List.length g = List.length f + 1 →
+          rowOverflow V f h = rowOverflow V g h ∧
+            ∀ (i : Nat), i ∈ V → h < width V g i → ∀ (x : Nat), x ∈ V → path x i g → path x i f
+constructor:
+  RA.ReducedCore.mk {n : Nat} {V : List Nat} {g : History} {h : Nat} (toStrongCore : StrongCore n V g h)
+    (oneWay : ∀ (x : Nat), x ∈ V → ∀ (y : Nat), y ∈ V → SameComponent (forwardOnly g) x y)
+    (cuts :
+      ∀ (X Y : List Nat),
+        (Y ++ X).Perm V →
+          X ≠ [] →
+            Y ≠ [] →
+              List.length (Pair.induced g X) + List.length (Pair.induced g Y) + (List.map (width Y g) X).sum <
+                List.length g)
+    (sparse : SparseRows g (exceptions n g) 0)
+    (robust :
+      ∀ (f : History),
+        List.Sublist f g →
+          List.length g = List.length f + 1 →
+            rowOverflow V f h = rowOverflow V g h ∧
+              ∀ (i : Nat), i ∈ V → h < width V g i → ∀ (x : Nat), x ∈ V → path x i g → path x i f) :
+    ReducedCore n V g h
+field notation resolution order:
+  RA.ReducedCore, RA.StrongCore
+def RA.RemainingReduced : Prop :=
+∀ (n : Nat) (B : List Nat) (g : History) (h : Nat),
+  ReducedCore n B g h → List.length g ≠ unitBound B.length h + rowOverflow B g h + 1
+inductive RA.CutProof : Nat → List Nat → History → Prop
+number of parameters: 1
+constructors:
+RA.CutProof.small : ∀ {n : Nat} {V : List Nat} {g : History}, V.length ≤ 6 → CutProof n V g
+RA.CutProof.enough : ∀ {n : Nat} {V : List Nat} {g : History}, Enough g (exceptions n g) → CutProof n V g
+RA.CutProof.split : ∀ {n : Nat} {V X Y : List Nat} {g : History},
+  (Y ++ X).Perm V →
+    List.length g ≤ List.length (Pair.induced g X) + List.length (Pair.induced g Y) + (List.map (width Y g) X).sum →
+      CutProof n Y (Pair.induced g Y) → CutProof n X (Pair.induced g X) → CutProof n V g
+RA.uniform_iff_reduced : UniformSet ↔ RemainingReduced
+RA.forward_sparse {n m k : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (bad : unitBound n m + k < List.length es) :
+  ∃ D B,
+    CriticalBlock n m (forwardOnly es) D B ∧
+      4 ≤ m - D.length ∧
+        m - D.length + 3 ≤ B.length ∧ SparseRows (Pair.induced es B) (exceptions n (Pair.induced es B)) k
+RA.uniform_triple_gap {n m : Nat} {es : History} {r : Nat} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es)
+  (limit : ∀ (D B : List Nat), CriticalBlock n m es D B → (exceptions n (Pair.induced es B)).length ≤ r) :
+  List.length es ≤ unitBound n m + (unitBound (r - 1) (r - 1) - 1)
+RA.uniform_forward_test {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (test : ForwardTest n m es) : List.length es ≤ unitBound n m
+RA.weighted_cuts {es : History} {n m K : Nat} {a : State} (hm : PrefixSize n K a m) (hpos : 0 < m) (hs : monoOn n a)
+  (hl : Legal (List.range n) K a es) (proof : CutProof (n + (m - 1)) (List.range (n + (m - 1))) (expanded n m K a es)) :
+  List.length es ≤ greedy n K a
+RA.input_forward_sparse {n : Nat} {es : History} {K : Nat} {a : State} (hl : Legal (List.range n) K a es)
+  (bad : List.length (unsortedPlan n K a) < List.length es) :
+  ∃ fs m D B,
+    Legal (List.range n) K (sortedValues n a) fs ∧
+      List.length fs = List.length es ∧
+        Obstruction n m K (sortedValues n a) fs ∧
+          have g := expanded n m K (sortedValues n a) fs;
+          CriticalBlock (n + (m - 1)) m (forwardOnly g) D B ∧
+            4 ≤ m - D.length ∧
+              m - D.length + 3 ≤ B.length ∧
+                SparseRows (Pair.induced g B) (exceptions (n + (m - 1)) (Pair.induced g B)) 0
+RA.FourExamples.cut_witness {h : Nat} (bound : h ≤ 6) : ∃ es, FourExamples.Tight es h ∧ CutProof 10 (List.range 10) es
+'RA.pad_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.split_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.sparse_of_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.sparse_of_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.sparse_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_triple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.one_way_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.one_way_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.strict_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.forward_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.least_of_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.reduced_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.forward_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.SparseRows.four_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.SparseRows.not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.forward_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_forward_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_forward_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_forward_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.overflow_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_component_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.pad_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.pad_score_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.full_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.triple_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.triple_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.subscore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.mark_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.allocation_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.triple_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.debit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.sum_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.debit_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.Charges.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.debit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.triple_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.Charges.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.Charges.four_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Grouped.Charges.four_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.OneWay.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.OneWay.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.OneWay.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.tight6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.FourExamples.cut_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.chain_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Inner.layer_cap' does not depend on any axioms
+'RA.Inner.layer_point' does not depend on any axioms
+'RA.Inner.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.two_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.one_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.no_back' depends on axioms: [propext]
+'RA.Outer.loose' depends on axioms: [propext, Quot.sound]
+'RA.Outer.order_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Outer.layer_cap' does not depend on any axioms
+'RA.Outer.layer_point' does not depend on any axioms
+'RA.Quad.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.indirect_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Frame.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.quad_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_five_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_quad_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.quad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.erase_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.incident_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.incident_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.ClearFour.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.drop_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.forced_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.forced_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.forced_no_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.forced_not_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.forced_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.order_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.order_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.induced_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.five_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.large_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.ClearFour.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.ClearFour.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.hard_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Ordered.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.complete_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.quad_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.ReducedCore.toQuadCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.quad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_quad_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_quad_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_quad_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.drop_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.inside_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.restrict_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Frame.via_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.induced_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.solve_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.solve_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.solve_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.clear_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.zero_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.order_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Side.layer_cap' does not depend on any axioms
+'RA.Side.layer_point' does not depend on any axioms
+'RA.Quad.separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.zero_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Scored.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Pays.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.count_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Matching.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.four_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.four_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Flat.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Flat.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Flat.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Diamond.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Diamond.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Diamond.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Cross.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Cross.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Cross.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fan.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fan.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fan.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Reflex.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Reflex.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Reflex.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tail.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tail.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Tail.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Apex.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Apex.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Apex.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Basin.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Basin.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Basin.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Spire.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Spire.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Spire.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Apex.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Apex.layer_point' does not depend on any axioms
+'RA.Basin.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Basin.layer_point' depends on axioms: [propext, Classical.choice]
+'RA.Spire.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Spire.layer_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Overhang.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Overhang.layer_point' does not depend on any axioms
+'RA.Fall.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fall.layer_point' does not depend on any axioms
+'RA.Drop.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Drop.layer_point' does not depend on any axioms
+'RA.Spire.by_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.tip_or_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_except_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.four_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.sparse_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.zero_iff_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_dense_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_dense_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_dense_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_dense_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_quad_dense_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.sparse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_sparse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_sparse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_sparse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.keep_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.insert_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.saturated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.first_pair_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.first_pair_of_edges' depends on axioms: [propext]
+'RA.Quad.CanAdd.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.CanAdd.of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_of_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Saturated.no_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.Saturated.no_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.overflow_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Quad.zero_iff_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_quad_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.InsertExample.example_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.InsertExample.forced_not_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.InsertExample.first_ok' depends on axioms: [propext]
+'RA.InsertExample.via_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fork.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fork.overflow_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Fork.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_no_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_no_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_not_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.forced_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.five_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.fork_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Boundary.via_fork' depends on axioms: [propext, Classical.choice, Quot.sound]

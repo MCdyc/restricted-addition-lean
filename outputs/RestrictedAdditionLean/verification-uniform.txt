@@ -1,0 +1,228 @@
+Lean source verification
+Archived sources match original files. 56 Lean files. No compiled artifacts.
+Original build: lake env leanchecker --fresh --verbose RestrictedAddition
+replaying RestrictedAddition with --fresh
+Exit code 0
+Fresh build from RestrictedAdditionLean-Uniform.zip
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+✔ [3/113] Built RestrictedAddition.Basic (1.2s)
+✔ [5/113] Built RestrictedAddition.Temporal (1.1s)
+✔ [7/113] Built RestrictedAddition.Greedy (1.4s)
+✔ [9/113] Built RestrictedAddition.CutCount (1.4s)
+✔ [11/113] Built RestrictedAddition.CutLoss (1.5s)
+✔ [13/113] Built RestrictedAddition.Pivot (1.4s)
+✔ [15/113] Built RestrictedAddition.Clique (1.4s)
+✔ [17/113] Built RestrictedAddition.Relabel (1.4s)
+✔ [19/113] Built RestrictedAddition.Forward (1.6s)
+✔ [21/113] Built RestrictedAddition.Equal (1.4s)
+✔ [23/113] Built RestrictedAddition.BridgeDefs (1.1s)
+✔ [25/113] Built RestrictedAddition.NearFull (1.4s)
+✔ [27/113] Built RestrictedAddition.RowDefs (1.5s)
+✔ [29/113] Built RestrictedAddition.Layers (1.8s)
+✔ [31/113] Built RestrictedAddition.BoostPaths (1.7s)
+✔ [33/113] Built RestrictedAddition.Direct (1.6s)
+✔ [35/113] Built RestrictedAddition.UniformCount (1.8s)
+✔ [37/113] Built RestrictedAddition.BoostValue (1.9s)
+✔ [39/113] Built RestrictedAddition.Support (1.9s)
+✔ [41/113] Built RestrictedAddition.BoostCount (2.3s)
+✔ [43/113] Built RestrictedAddition.UniformClique (2.6s)
+✔ [45/113] Built RestrictedAddition.RowStep (1.8s)
+✔ [47/113] Built RestrictedAddition.DirectOrder (1.7s)
+✔ [49/113] Built RestrictedAddition.LossOrder (1.7s)
+✔ [51/113] Built RestrictedAddition.RowCount (1.9s)
+✔ [53/113] Built RestrictedAddition.SlotCount (1.8s)
+✔ [55/113] Built RestrictedAddition.UniformFull (1.8s)
+✔ [57/113] Built RestrictedAddition.Bridge (1.8s)
+✔ [59/113] Built RestrictedAddition.MatchingDefs (1.7s)
+✔ [61/113] Built RestrictedAddition.OrderSubset (1.7s)
+✔ [63/113] Built RestrictedAddition.Nonexceptional (1.7s)
+✔ [65/113] Built RestrictedAddition.MultiCount (1.8s)
+✔ [67/113] Built RestrictedAddition.LateCut (1.7s)
+✔ [69/113] Built RestrictedAddition.MultiSlot (1.9s)
+✔ [71/113] Built RestrictedAddition.SmallRows (1.9s)
+✔ [73/113] Built RestrictedAddition.Projection (1.7s)
+✔ [75/113] Built RestrictedAddition.UniformTwo (2.8s)
+✔ [77/113] Built RestrictedAddition.MatchingCount (1.5s)
+✔ [79/113] Built RestrictedAddition.MultiCut (1.4s)
+✔ [81/113] Built RestrictedAddition.OneRow (1.4s)
+✔ [83/113] Built RestrictedAddition.BlockCount (1.4s)
+✔ [85/113] Built RestrictedAddition.Multiples (1.4s)
+✔ [87/113] Built RestrictedAddition.MatchingGap (1.5s)
+✔ [89/113] Built RestrictedAddition.Blocks (1.3s)
+✔ [91/113] Built RestrictedAddition.Input (1.2s)
+✔ [93/113] Built RestrictedAddition.UniformGap (1.5s)
+✔ [95/113] Built RestrictedAddition.Extension (1.5s)
+✔ [97/113] Built RestrictedAddition.Multiple (1.3s)
+✔ [99/113] Built RestrictedAddition.Certificate (1.3s)
+✔ [101/113] Built RestrictedAddition.UniformCheck (1.3s)
+✔ [103/113] Built RestrictedAddition.Obstruction (1.2s)
+✔ [105/113] Built RestrictedAddition.Examples (1.3s)
+✔ [107/113] Built RestrictedAddition.Remaining (1.2s)
+✔ [109/113] Built RestrictedAddition.UniformExamples (1.8s)
+✔ [111/113] Built RestrictedAddition (1.1s)
+Build completed successfully (113 jobs).
+def RA.PositiveGreedy : Prop :=
+∀ (n K : Nat) (a : State), 0 < n → 0 < K → (∀ (i : Nat), i < n → 0 < a i) → Solved n K a
+def RA.UniformSet : Prop :=
+∀ (n m : Nat) (es : History),
+  0 < m → inside (List.range n) es → fresh es → RowBound n m es → List.length es ≤ unitBound n m
+RA.positive_of_uniform (u : UniformSet) : PositiveGreedy
+RA.solved_five {n K : Nat} (hn : n ≤ 5) (a : State) : Solved n K a
+RA.solved_small {n m K : Nat} {a : State} (hm : PrefixSize n K (sortedValues n a) m) (ht : m ≤ 3) : Solved n K a
+RA.input_counterexample {n K : Nat} {a : State} {es : History} (hl : Legal (List.range n) K a es)
+  (bad : List.length (unsortedPlan n K a) < List.length es) :
+  ∃ fs m,
+    Legal (List.range n) K (sortedValues n a) fs ∧
+      List.length fs = List.length es ∧ Obstruction n m K (sortedValues n a) fs
+RA.certified (xs : List Nat) (K r m L : Nat) (hc : check xs.length K (values xs) r m = true)
+  (hg : greedy xs.length K (sortedValues xs.length (values xs)) = L) : Exact xs.length K (values xs) L
+'RA.plan_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.plan_length' depends on axioms: [propext]
+'RA.sorted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.unsortedPlan_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.unsortedPlan_length' depends on axioms: [propext, Classical.choice]
+'RA.dag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.forward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.exists_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.prune_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.prune_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.layers_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.equal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.small_rows_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.original_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.expanded_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.expanded_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.solved_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.optimal_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.general_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.positive_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.input_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.sample₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.sample₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.smallPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.cycle_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.Examples.cycle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+3
+2
+10
+16
+10
+(15, 6)
+def RA.Remaining : Prop :=
+∀ (n m : Nat) (es : History),
+  4 ≤ m →
+    m + 3 ≤ n →
+      inside (List.range n) es →
+        fresh es →
+          RowBound n m es →
+            List.length es = unitBound n m + 1 →
+              2 ≤ (exceptions n es).length → (∀ (V : List Nat), V.Perm (List.range n) → ¬Blocks es V) → False
+RA.uniform_three_bounds {n m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) :
+  List.length es ≤
+    unitBound n m +
+      min (unitBound (m - 1) (m - 1))
+        (min (unitBound (n - m - 1) (n - m - 1)) (unitBound (exceptions n es).length (exceptions n es).length))
+RA.uniform_multi_sharp {R W : List Nat} {es : History} {n m : Nat} (hm : 0 < m) (hi : inside (List.range n) es)
+  (hf : fresh es) (hr : RowBound n m es) (hp : (R ++ W).Perm (List.range n)) (hc : CleanRows es W)
+  (small : R.length ≤ m) : List.length es + unitBound R.length R.length ≤ unitBound n m + allowance R es
+RA.uniform_one_row {n v m : Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (hv : v < n) (hc : ExceptOne es v) : List.length es ≤ unitBound n m
+RA.uniform_blocks {n m : Nat} {V : List Nat} {es : History} (hm : 0 < m) (hi : inside (List.range n) es) (hf : fresh es)
+  (hr : RowBound n m es) (hp : V.Perm (List.range n)) (h : Blocks es V) : List.length es ≤ unitBound n m
+RA.uniform_iff_remaining : UniformSet ↔ Remaining
+'RA.source_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.full_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.many_nonfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.matching_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_missing_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_complement_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.before_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_multi_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.uniform_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.checkRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.refutes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.disprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.overlapping_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.dense_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA.UniformExamples.dense_no_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+([0], [4, 7])
+(26, 26, false)
+replaying RestrictedAddition
+replaying RestrictedAddition.UniformTwo
+replaying RestrictedAddition.UniformGap
+replaying RestrictedAddition.UniformFull
+replaying RestrictedAddition.UniformExamples
+replaying RestrictedAddition.UniformCount
+replaying RestrictedAddition.UniformClique
+replaying RestrictedAddition.UniformCheck
+replaying RestrictedAddition.Temporal
+replaying RestrictedAddition.Support
+replaying RestrictedAddition.SmallRows
+replaying RestrictedAddition.SlotCount
+replaying RestrictedAddition.RowStep
+replaying RestrictedAddition.RowDefs
+replaying RestrictedAddition.RowCount
+replaying RestrictedAddition.Remaining
+replaying RestrictedAddition.Relabel
+replaying RestrictedAddition.Projection
+replaying RestrictedAddition.Pivot
+replaying RestrictedAddition.OrderSubset
+replaying RestrictedAddition.OneRow
+replaying RestrictedAddition.Obstruction
+replaying RestrictedAddition.Nonexceptional
+replaying RestrictedAddition.NearFull
+replaying RestrictedAddition.MultiSlot
+replaying RestrictedAddition.Multiples
+replaying RestrictedAddition.Multiple
+replaying RestrictedAddition.MultiCut
+replaying RestrictedAddition.MultiCount
+replaying RestrictedAddition.MatchingGap
+replaying RestrictedAddition.MatchingDefs
+replaying RestrictedAddition.MatchingCount
+replaying RestrictedAddition.LossOrder
+replaying RestrictedAddition.Layers
+replaying RestrictedAddition.LateCut
+replaying RestrictedAddition.Input
+replaying RestrictedAddition.Greedy
+replaying RestrictedAddition.Forward
+replaying RestrictedAddition.Extension
+replaying RestrictedAddition.Examples
+replaying RestrictedAddition.Equal
+replaying RestrictedAddition.DirectOrder
+replaying RestrictedAddition.Direct
+replaying RestrictedAddition.CutLoss
+replaying RestrictedAddition.CutCount
+replaying RestrictedAddition.Clique
+replaying RestrictedAddition.Certificate
+replaying RestrictedAddition.BridgeDefs
+replaying RestrictedAddition.Bridge
+replaying RestrictedAddition.BoostValue
+replaying RestrictedAddition.BoostPaths
+replaying RestrictedAddition.BoostCount
+replaying RestrictedAddition.Blocks
+replaying RestrictedAddition.BlockCount
+replaying RestrictedAddition.Basic
+Project module replay passed. Exit code 0.
