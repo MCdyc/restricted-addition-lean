@@ -11,9 +11,16 @@ import RestrictedAddition.InsertExample
 import RestrictedAddition.NumberedFour
 import RestrictedAddition.RigidDebit
 import RestrictedAddition.StrictCap
+import RestrictedAddition.FiveToFour
 
 /-!
 # Restricted addition
+
+* RA.five_to_four_local gives a conditional reduction to four distinguished
+  rows. Its second conclusion is a local failure, not a global witness.
+* RA.four_refined and RA.uniform_one_active constrain original histories.
+* RA.uniform_reduction_iff_tight isolates the remaining implication using
+  stronger witnesses. The general reduction is still open.
 
 * RA.Realize.actual_rows normalizes overflow without changing the actual
   exception list, its internal hidden pairs, or decreasing the excess.

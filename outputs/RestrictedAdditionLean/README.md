@@ -2,7 +2,9 @@
 
 **一般贪心最优性仍待证明。** 已证明贪心方案总可执行，给出了若干无条件最优性定理，还把一般情形归约为一个集合计数命题。没有把待证命题写成公理。所有代码只导入 Lean 自带的 `Std` 和本工程模块，工具链固定为 Lean 4.37.1。
 
-**[一般归约的当前进展](Reduction.md)** 已证明无溢出化可以保留实际例外行与内部隐藏对数。若实际只有四条例外行且内部有隐藏对，任何反例只能超出一步，内部隐藏对至多三个。一般归约的准确声明见 [NumberedFour.lean](RestrictedAddition/NumberedFour.lean)，仍需处理 [三份极值见证同时存在的情形](RestrictedAddition/ReductionJoint.lean)。本次[构建及公理审计](verification-reduction.txt) 和 [56 个新增模块的独立重放](replay-reduction.txt) 已通过。
+**[联合割与有条件的五行到四行归约](Cuts.md)** 已证明四行反例的强连通性、直接输入下界和加强的超额限制。对未通过相应检验的五行反例，已有到四行局部问题的降行定理，见 [FiveToFour.lean](RestrictedAddition/FiveToFour.lean)。一般归约仍待证明。最新记录包括[公理检查](verification-cuts.txt)和[新模块重放](replay-cuts.txt)。
+
+**[上一阶段的一般归约](Reduction.md)** 已证明无溢出化可以保留实际例外行与内部隐藏对数。若实际只有四条例外行且内部有隐藏对，任何反例只能超出一步，内部隐藏对至多三个。一般归约的准确声明见 [NumberedFour.lean](RestrictedAddition/NumberedFour.lean)，仍需处理 [三份极值见证同时存在的情形](RestrictedAddition/ReductionJoint.lean)。上阶段[构建及公理审计](verification-reduction.txt) 和 [56 个新增模块的独立重放](replay-reduction.txt) 已通过。
 
 **[四行零隐藏问题的前期证明](Four.md)** 已证明四条例外行之间至多缺两对时的上界。只剩三条直接操作时，若能在开头、末尾或中间补入一条操作并保持四行条件，且溢出增量至多 1，也已证明。该阶段的一般集合猜想等价归约见 [QuadSaturated.lean](RestrictedAddition/QuadSaturated.lean) 的 `RA.uniform_iff_saturated`。该阶段的验证记录见 [verification-four.txt](verification-four.txt) 和 [replay-four.txt](replay-four.txt)。
 
